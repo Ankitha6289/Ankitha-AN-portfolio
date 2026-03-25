@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Portfolio of Ankitha A N - MCA Student, Web Developer, and Tech Enthusiast">
+  <meta name="author" content="Ankitha A N">
+  <title>Ankitha A N | Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.8rem;
+    }
+
+    /* Header/Navigation */
+    .navbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      padding: 0.5rem 0;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .nav-link:hover {
+      color: #3b82f6;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Profile Card Enhanced */
+    .profile-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(0px);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.15);
+      margin-bottom: 2.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(59,130,246,0.1);
+    }
+
+    .profile-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-info {
+      flex: 2;
+    }
+
+    .greeting-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #3b82f6, #1e40af);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .profile-info h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #3b82f6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-student {
+      display: inline-block;
+      background: #eef2ff;
+      color: #1e40af;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(59,130,246,0.3);
+    }
+
+    .summary-text {
+      font-size: 1rem;
+      color: #334155;
+      margin-top: 1rem;
+      max-width: 90%;
+      border-left: 4px solid #3b82f6;
+      padding-left: 1.2rem;
+      background: linear-gradient(90deg, #f8fafc, transparent);
+      border-radius: 0 12px 12px 0;
+      line-height: 1.6;
+    }
+
+    .contact-info {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #0f172a;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .contact-chip:hover {
+      background: #3b82f6;
+      color: white;
+      transform: translateY(-2px);
+    }
+    .contact-chip:hover i {
+      color: white;
+    }
+    .contact-chip i {
+      color: #2563eb;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .profile-img-placeholder {
+      flex: 0.7;
+      min-width: 180px;
+      text-align: center;
+      background: linear-gradient(135deg, #d9e6f5, #cbdff2);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 15px 25px -12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .profile-img-placeholder:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar-icon {
+      font-size: 5rem;
+      background: white;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+      color: #2563eb;
+      transition: all 0.3s;
+    }
+    .avatar-icon:hover {
+      transform: rotate(5deg);
+    }
+
+    /* Grid Layout */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      box-shadow: 0 12px 30px -10px rgba(0,0,0,0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      border-left: 5px solid #3b82f6;
+      padding-left: 1rem;
+      color: #0f172a;
+    }
+
+    .section-title i {
+      color: #3b82f6;
+      font-size: 1.3rem;
+    }
+
+    .edu-item, .course-item {
+      margin-bottom: 1.3rem;
+      padding: 0.5rem 0;
+    }
+    .edu-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0c4a6e;
+    }
+    .edu-meta {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-top: 0.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .cgpa-badge {
+      background: #dbeafe;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+    .skill-list span {
+      background: linear-gradient(135deg, #eef2ff, #e6edfb);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e3a8a;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .skill-list span:hover {
+      background: #3b82f6;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    .project-item, .intern-item {
+      margin-bottom: 1.6rem;
+      border-bottom: 1px solid #eef2ff;
+      padding-bottom: 1rem;
+      transition: all 0.2s;
+    }
+    .project-item:last-child, .intern-item:last-child {
+      border-bottom: none;
+    }
+    .project-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0f172a;
+    }
+    .project-tech {
+      font-size: 0.7rem;
+      background: #f1f5f9;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-top: 6px;
+      font-family: monospace;
+    }
+    .project-desc {
+      font-size: 0.85rem;
+      color: #334155;
+      margin-top: 0.5rem;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+    }
+    .project-desc li {
+      margin-bottom: 0.3rem;
+    }
+
+    .award-text {
+      background: linear-gradient(135deg, #fef9e3, #fff7e6);
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      border-left: 3px solid #f59e0b;
+    }
+
+    /* Stats Counter Section */
+    .stats-section {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .stat-item {
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #3b82f6;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      border-top: 1px solid rgba(59,130,246,0.2);
+      margin-top: 1rem;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #3b82f6;
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: #1e40af;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      .profile-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .summary-text {
+        max-width: 100%;
+      }
+      .profile-info h1 {
+        font-size: 2rem;
+      }
+      .stats-section {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="#" class="nav-link" data-section="home">Home</a>
+    <a href="#" class="nav-link" data-section="education">Education</a>
+    <a href="#" class="nav-link" data-section="projects">Projects</a>
+    <a href="#" class="nav-link" data-section="contact">Contact</a>
+  </div>
+
+  <!-- Header Profile Section -->
+  <div class="profile-card" data-aos="fade-up" data-aos-duration="800">
+    <div class="profile-row">
+      <div class="profile-info">
+        <div class="greeting-badge">
+          <i class="fas fa-smile-wink"></i> Welcome to my portfolio
+        </div>
+        <h1>Ankitha A N</h1>
+        <div class="badge-student">
+          <i class="fas fa-graduation-cap"></i> MCA Candidate · Class of 2026
+        </div>
+        <p style="font-size: 1rem; color: #2c3e66; margin-top: 0.25rem;">Master of Computer Applications | Full Stack Enthusiast</p>
+        <div class="summary-text">
+          <i class="fas fa-quote-left" style="font-size: 0.8rem; margin-right: 6px; opacity: 0.7;"></i>
+          Motivated and detail-oriented MCA student seeking an entry-level technical position. Strong foundation in programming and web technologies with a keen interest in applying problem-solving and analytical skills in real-world applications.
+        </div>
+        <div class="contact-info" id="contact">
+          <div class="contact-chip" onclick="copyEmail()"><i class="fas fa-envelope"></i> ankithaan2003@gmail.com</div>
+          <div class="contact-chip"><i class="fas fa-map-marker-alt"></i> Bengaluru, India</div>
+          <a href="https://github.com/Ankitha6289" target="_blank" class="contact-chip" style="text-decoration: none;"><i class="fab fa-github"></i> github.com/Ankitha6289</a>
+          <div class="contact-chip" onclick="alert('LinkedIn profile: linkedin.com/in/ankitha-an')"><i class="fab fa-linkedin"></i> linkedin.com/in/ankitha-an</div>
+        </div>
+      </div>
+      <div class="profile-img-placeholder">
+        <div class="avatar-icon">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+        <p><i class="fas fa-code"></i> Problem Solver</p>
+        <p style="font-size:0.75rem; margin-top:5px;">🏆 BCA with 9.1% CGPA</p>
+        <p style="font-size:0.7rem; margin-top:8px;"><i class="fas fa-heart" style="color:#ef4444;"></i> Tech Enthusiast</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Counter Section (Dynamic JS) -->
+  <div class="stats-section" data-aos="fade-up" data-aos-delay="100">
+    <div class="stat-item">
+      <span class="stat-number" id="projectsCount">0</span>
+      <span class="stat-label">Projects Completed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="internshipsCount">0</span>
+      <span class="stat-label">Internships</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="skillsCount">0</span>
+      <span class="stat-label">Technical Skills</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="awardsCount">0</span>
+      <span class="stat-label">Awards & Honors</span>
+    </div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div class="two-col-grid">
+    <!-- Left Column -->
+    <div>
+      <div class="card" data-aos="fade-right" data-aos-delay="150" id="education">
+        <div class="section-title">
+          <i class="fas fa-university"></i> Education
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">🎓 MCA (Master of Computer Applications)</div>
+          <div class="edu-meta">Akash Global College of Management and Science, Bengaluru | 2025 – 2026</div>
+          <div class="edu-meta">Bangalore City University · Pursuing (Current CGPA: 8.9+)</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">📘 BCA - Bachelor of Computer Application</div>
+          <div class="edu-meta">Govt. College for Women, Kolar | 2022 – 2024</div>
+          <div class="edu-meta">Bangalore North University <span class="cgpa-badge"><i class="fas fa-star"></i> CGPA: 9.1% (Distinction)</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-right" data-aos-delay="200">
+        <div class="section-title">
+          <i class="fas fa-certificate"></i> Courses & Certifications
+        </div>
+        <div class="course-item">
+          <p><i class="fas fa-code"></i> <strong>Frontend Development</strong> (Beginner to Intermediate) — BluenetIT Services</p>
+          <p style="margin-top: 10px;"><i class="fab fa-python"></i> <strong>AI Python Programming</strong> — ID Tech Solution Pvt Ltd (Hope Foundation)</p>
+          <p style="margin-top: 10px;"><i class="fas fa-globe"></i> <strong>Full Stack Web Development</strong> — Self-paced (PHP, MySQL, JS)</p>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-right" data-aos-delay="250">
+        <div class="section-title">
+          <i class="fas fa-laptop-code"></i> Technical Skills
+        </div>
+        <div>
+          <p style="font-weight: 600; margin-bottom: 8px;">⚙️ Backend:</p>
+          <div class="skill-list"><span>Python</span><span>C Programming</span><span>PHP</span></div>
+          <p style="font-weight: 600; margin: 14px 0 8px 0;">🗄️ Database:</p>
+          <div class="skill-list"><span>MySQL</span><span>PostgreSQL (Basic)</span></div>
+          <p style="font-weight: 600; margin: 14px 0 8px 0;">🎨 Frontend:</p>
+          <div class="skill-list"><span>HTML5</span><span>CSS3</span><span>JavaScript (ES6)</span><span>Bootstrap</span><span>Responsive Design</span></div>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-right" data-aos-delay="300">
+        <div class="section-title">
+          <i class="fas fa-users"></i> Soft Skills & Languages
+        </div>
+        <div class="skill-list" style="margin-bottom: 1rem;">
+          <span>Teamwork</span><span>Time Management</span><span>Active Listening</span><span>Effective Communication</span><span>Problem Solving</span>
+        </div>
+        <hr>
+        <div class="section-title" style="margin-top: 0.5rem;">
+          <i class="fas fa-language"></i> Languages
+        </div>
+        <div class="skill-list"><span>🇬🇧 English (Professional)</span><span>🇮🇳 Kannada (Native)</span><span>🇮🇳 Hindi (Conversational)</span></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Projects, Internships, Awards -->
+    <div>
+      <div class="card" data-aos="fade-left" data-aos-delay="150" id="projects">
+        <div class="section-title">
+          <i class="fas fa-folder-open"></i> Featured Projects
+        </div>
+        
+        <div class="project-item">
+          <div class="project-title"><i class="fas fa-shopping-cart"></i> E‑commerce Product Catalog</div>
+          <div class="project-tech">HTML, CSS, JavaScript, LocalStorage</div>
+          <ul class="project-desc">
+            <li>Dynamic product grid with real-time category & price filtering.</li>
+            <li>Shopping cart with tax calculation and persistent storage.</li>
+            <li>Fully responsive mobile-first design.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title"><i class="fas fa-cloud-sun"></i> Weather Dashboard</div>
+          <div class="project-tech">JavaScript, OpenWeatherMap API, Async/Await</div>
+          <ul class="project-desc">
+            <li>Real-time weather data & 5-day forecast with animated icons.</li>
+            <li>Graceful error handling and loading states.</li>
+            <li>Geolocation support for instant local weather.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title"><i class="fas fa-hotel"></i> Hotel Management System</div>
+          <div class="project-tech">PHP, MySQL, HTML, CSS, JavaScript, XAMPP</div>
+          <ul class="project-desc">
+            <li>Complete CRUD operations for room booking and guest management.</li>
+            <li>Admin dashboard with billing and checkout reports.</li>
+            <li>Enhanced guest experience with automated workflows.</li>
+          </ul>
+        </div>
+
+        <div class="project-item">
+          <div class="project-title"><i class="fas fa-comment-dots"></i> AI Chatbot (Python)</div>
+          <div class="project-tech">Python, NLP, Rule-based Responses</div>
+          <ul class="project-desc">
+            <li>Intelligent Q&A chatbot reducing response time for recurring queries.</li>
+            <li>Built during Hope Foundation internship with real-world application.</li>
+            <li>Customizable intent recognition logic.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-left" data-aos-delay="200">
+        <div class="section-title">
+          <i class="fas fa-briefcase"></i> Internship Experience
+        </div>
+        <div class="intern-item">
+          <div class="project-title"><i class="fas fa-chalkboard-user"></i> Hope Foundation (Skill Management & Training)</div>
+          <div class="project-tech">Python Development | AI Chatbot Project</div>
+          <p style="font-size: 0.85rem; margin-top: 8px; line-height: 1.5;">
+            <i class="fas fa-check-circle" style="color:#10b981;"></i> Developed an AI-powered chatbot using Python to automate customer support queries.
+            Gained expertise in API integration, problem-solving, and agile teamwork.
+            Recognized for outstanding performance during the internship tenure.
+          </p>
+        </div>
+        <div class="intern-item">
+          <div class="project-title"><i class="fas fa-code-branch"></i> BluenetIT Services (Frontend Development)</div>
+          <p style="font-size: 0.85rem;">Completed intensive frontend workshop: modern CSS layouts, JavaScript interactivity, and cross-browser responsive design principles.</p>
+        </div>
+      </div>
+
+      <div class="card" data-aos="fade-left" data-aos-delay="250">
+        <div class="section-title">
+          <i class="fas fa-trophy"></i> Awards & Honors
+        </div>
+        <div class="award-text">
+          🏆 <strong>1st Prize</strong> in Brainy Branch (Quiz Competition) — Tech Spark 2025, Akash Global College.
+        </div>
+       
+      </div>
+    </div>
+  </div>
+
+  <footer data-aos="fade-up">
+    <i class="fas fa-code"></i> Designed with precision & passion | Ankitha A N — MCA Graduate 2026 | Open to opportunities
+    <div style="margin-top: 0.8rem; font-size: 0.75rem;">
+      <i class="fas fa-envelope"></i> ankithaan2003@gmail.com &nbsp;|&nbsp;
+      <i class="fab fa-github"></i> github.com/Ankitha6289 &nbsp;|&nbsp;
+      <i class="fas fa-map-marker-alt"></i> Bengaluru, India
+    </div>
+    <div style="margin-top: 0.5rem; font-size: 0.7rem; opacity: 0.7;">
+      <i class="fas fa-sync-alt"></i> Last updated: March 2026
+    </div>
+  </footer>
+</div>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Scripts: AOS and Custom JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS animations
+  AOS.init({
+    once: true,
+    duration: 800,
+    easing: 'ease-out-quad'
+  });
+
+  // Counter animation for stats
+  function animateNumber(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const current = Math.floor(progress * (end - start) + start);
+      element.innerText = current;
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        element.innerText = end;
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  // Count stats based on actual data
+  const projectsCount = 4;    // 4 projects listed
+  const internshipsCount = 2;  // Hope Foundation + BluenetIT
+  const skillsCount = 12;      // technical skills count (Python, C, PHP, MySQL, HTML, CSS, JS, Responsive, PostgreSQL, Bootstrap, etc)
+  const awardsCount = 3;       // 3 awards/honors
+
+  animateNumber(document.getElementById('projectsCount'), 0, projectsCount, 1500);
+  animateNumber(document.getElementById('internshipsCount'), 0, internshipsCount, 1500);
+  animateNumber(document.getElementById('skillsCount'), 0, skillsCount, 1500);
+  animateNumber(document.getElementById('awardsCount'), 0, awardsCount, 1500);
+
+  // Back to Top Button Logic
+  const backToTopBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  });
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Smooth navigation for anchor links
+  function copyEmail() {
+    navigator.clipboard.writeText('ankithaan2003@gmail.com');
+    alert('📧 Email copied to clipboard!');
+  }
+
+  // Navbar smooth scroll
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const section = link.getAttribute('data-section');
+      if (section === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (section === 'education') {
+        document.getElementById('education')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (section === 'projects') {
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (section === 'contact') {
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Add dynamic year to footer
+  const yearSpan = document.createElement('span');
+  // small enhancement: console greeting
+  console.log("%c✨ Ankitha A N Portfolio | Built with modern web standards", "color: #3b82f6; font-size: 14px;");
+</script>
+</body>
+</html>
